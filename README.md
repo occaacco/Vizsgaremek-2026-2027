@@ -7,38 +7,28 @@
 ## 📑 Tartalomjegyzék
 
 1. [A projekt célja](#a-projekt-célja)
-2. [Funkcionális követelmények](#funkcionális-követelmények)
-3. [Rendszerarchitektúra](#rendszerarchitektúra)
-4. [Adatmodell](#adatmodell)
-5. [Egyed–kapcsolat diagram](#egyedkapcsolat-diagram)
-6. [Adatbázistáblák](#adatbázistáblák)
+2. [Fő funkciók](#fő-funkciók)
+3. [Egyéb funkciók](#egyéb-funkciók)
+4. [Rendszerarchitektúra](#rendszerarchitektúra)
+5. [Egyedkapcsolat-diagram](#egyedkapcsolat-diagram)
+6. [ER-diagram](#ER-diagram)
 7. [REST API terv](#rest-api-terv)
 8. [React felület](#react-felület)
-9. [Projektstruktúra](#projektstruktúra)
-10. [Fejlesztési ütemterv](#fejlesztési-ütemterv)
-11. [Üzleti szabályok](#üzleti-szabályok)
-12. [Tesztelési terv](#tesztelési-terv)
-13. [Dokumentáció és források](#dokumentáció-és-források)
-14. [Projektcsapat és feladatmegosztás](#projektcsapat-és-feladatmegosztás)
-15. [Telepítés és futtatás](#telepítés-és-futtatás)
-16. [Átadási feltételek](#átadási-feltételek)
+9. [Tesztelési terv](#tesztelési-terv)
+10. [Dokumentáció és források](#dokumentáció-és-források)
+11. [Projektcsapat és feladatmegosztás](#projektcsapat-és-feladatmegosztás)
+12. [Telepítés és futtatás](#telepítés-és-futtatás)
 
 ---
 
 ## A projekt célja
 
-A **HorgászEgyesület Pro** egy horgászegyesületek belső ügyviteli és tagportál webalkalmazásának **tervezett** megoldása. Támogatja az egyesületi tagok nyilvántartását, a horgászversenyek és közösségi tevékenységek (például parttakarítás, telepítés, közgyűlés) meghirdetését, a jelentkezések kezelését, valamint a kötelező tagdíjak befizetési státuszának átlátható nyomon követését. A React a felhasználói felületet, a Node.js + Express a REST API-t, a MySQL pedig az adatok tartós tárolását biztosítja.
+A horgászegyesületek belső ügyviteli és tagportál webalkalmazásának **tervezett** megoldása. Támogatja az egyesületi tagok nyilvántartását, a horgászversenyek és közösségi tevékenységek (például parttakarítás, telepítés, közgyűlés) meghirdetését, a jelentkezések kezelését, valamint a kötelező tagdíjak befizetési státuszának átlátható nyomon követését.
 
-### Célcsoport és oktatási célok
+> [!FONTOS]
+> Ez a README jelenleg a projekt **tervét** dokumentálja. A backend, a frontend, az adatbázis-scriptek és a Docker-konfiguráció még nincs kész.
 
-Az alkalmazás tervezett felhasználói az egyesület vezetői / adminisztrátorai, valamint a nyilvántartott horgásztagok. A szoftverfejlesztő és -tesztelő vizsgaremek gyakoroltatja a relációs adatbázis-tervezést, az SQL-lekérdezések és tranzakciók írását, a REST API fejlesztését, a React komponensek kialakítását, a funkcionális és integrációs tesztelést, valamint a műszaki dokumentálást.
-
-**Tervezett végeredmény:** az egyesület vezetője felveszi és szerkeszti a tagokat, rögzíti a tagdíjbefizetéseket, verseny- és közösségi eseményhirdetést indít, és megtekinti a jelentkezők listáját. A bejelentkezett tag áttekinti az eseményeket, jelentkezik a versenyekre és tevékenységekre, valamint ellenőrzi, hogy befizette-e a kötelező tagdíjat.
-
-> [!NOTE]
-> Ez a README jelenleg a projekt **tervét** dokumentálja. A backend, a frontend, az adatbázis-scriptek és a Docker-konfiguráció későbbi megvalósítási lépések; jelenleg nem állítjuk, hogy futtatható alkalmazás tartozik a csomaghoz.
-
-## Funkcionális követelmények
+## Fő funkciók
 
 | Modul | Elvárt funkció |
 |---|---|
@@ -49,6 +39,18 @@ Az alkalmazás tervezett felhasználói az egyesület vezetői / adminisztrátor
 | Közösségi tevékenységek | Közösségi programok meghirdetése, tagok jelentkezése és résztvevők listázása |
 | Jogosultságok | Egyesületi vezető / adminisztrátor és egyesületi tag szerepkörök elkülönítése |
 | Statisztika | Aktív tagok száma, tagdíj-teljesítési arány, eseményenkénti jelentkezésszám |
+
+## Egyéb funkciók
+
+- Az új felhasználók tudnak regisztrálni egyesületi tagként vagy vezetőként.
+- Ha egy tag regisztrál, a vezetőnek meg kell erősítenie, hogy a tag csatlakozhat-e.
+- Ha a tagok befizetett összege negatív (vagyis többet fizetett mint amennyit kellett volna), akkor az oldal ezt jelzi a Tagnak.
+- A tag kérheti, hogy a túlfizetést visszakérje, ezt az egyesület vezetője látni fogja.
+- Ugyanaz a tag ugyanarra a versenyre vagy közösségi tevékenységre nem jelentkezhet duplikáltan.
+- Betelt létszámú vagy lezárt/törölt eseményre a rendszer megakadályozza az új jelentkezést. Az egyesület vezető törölheti az összes lezárt eseményt.
+- Csak egyesületi vezető hozhat létre verseny- vagy közösségi hirdetést, kezelhet tagokat és tekintheti meg a teljes jelentkezőlistát.
+- A backend minden bemeneti adatot ellenőriz, és paraméterezett SQL-lekérdezéseket használ.
+- A személyes tagi és pénzügyi adatokhoz csak jogosultsággal lehet hozzáférni, a lezárt nyilvántartások megőrzése pedig elsőbbséget élvez a fizikai törléssel szemben.
 
 ## Rendszerarchitektúra
 
@@ -61,84 +63,13 @@ flowchart TD
 
 A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi a beérkező kéréseket és jogosultságokat, végrehajtja az üzleti szabályokat, majd JSON-választ ad.
 
-## Adatmodell
+## Egyedkapcsolat-diagram
 
-Az adatmodell a táblák oszlopait, adattípusait, valamint az elsődleges (`PK`) és idegen (`FK`) kulcsokat mutatja, biztosítva a tagok, tagdíjak, versenyek, közösségi tevékenységek és jelentkezések kapcsolatát.
+**[Egyedkapcsolat-diagram megnyitása](docs/images/adatmodell.png)**
 
-![HorgászEgyesület Pro MySQL adatmodell](docs/images/adatmodell.png)
+## ER-diagram
 
-**[Adatmodell megnyitása teljes méretben](docs/images/adatmodell.png)**
-
-## Egyedkapcsolat diagram
-
-Az ER-diagram a rendszer üzleti egyedeit és a közöttük lévő kapcsolatokat mutatja. Egy taghoz több tagdíjbefizetési rekord és több eseményjelentkezés tartozhat, míg egy versenyhez vagy közösségi tevékenységhez több jelentkezés kapcsolódhat (tag–esemény összetett vagy egyedi jelentkezési szabály mellett).
-
-![HorgászEgyesület Pro egyed-kapcsolat diagram](docs/images/egyed_kapcsolat.png)
-
-**[Egyed–kapcsolat diagram megnyitása teljes méretben](docs/images/egyed_kapcsolat.png)**
-
-## Adatbázistáblák
-
-<details>
-<summary><strong>tagok</strong> – egyesületi tagok és bejelentkezési adatok</summary>
-
-`id` (PK), `tagsagi_szam` (UNIQUE), `nev`, `email` (UNIQUE), `jelszo_hash`, `telefon`, `szuletesi_datum`, `lakcim`, `szerepkor`, `aktiv_e`, `letrehozva`.
-
-- `szerepkor`: `tag` vagy `vezeto` (adminisztrátor).
-- `tagsagi_szam` és `email`: egyedi azonosítók a félreérthető nyilvántartás elkerülésére.
-- `jelszo_hash`: a jelszót csak ellenőrzésre alkalmas, korszerű hash formájában szabad tárolni.
-
-</details>
-
-<details>
-<summary><strong>tagdijak</strong> – kötelező tagdíjak és befizetési nyilvántartás</summary>
-
-`id` (PK), `tag_id` (FK), `ev`, `osszeg`, `befizetve_e`, `befizetes_datuma`, `megjegyzes`.
-
-- Egy adott `tag_id` + `ev` pároshoz egy kötelező éves tagdíj-rekord tartozik (`UNIQUE (tag_id, ev)`).
-- `befizetve_e`: logikai/állapotjelző (`1` = befizetve, `0` = nem befizetve / hátralékos); befizetéskor a `befizetes_datuma` kitöltésre kerül.
-
-</details>
-
-<details>
-<summary><strong>versenyek</strong> – meghirdetett horgászversenyek</summary>
-
-`id` (PK), `letrehozo_id` (FK -> `tagok.id`), `cim`, `leiras`, `helyszin`, `kezdes_datum`, `jelentkezesi_hatarido`, `max_letszam`, `statusz`.
-
-- `statusz`: `nyitott`, `lezart` vagy `torolve`.
-- `letrehozo_id`: a hirdetést kiíró egyesületi vezető azonosítója.
-
-</details>
-
-<details>
-<summary><strong>verseny_jelentkezesek</strong> – versenyre jelentkezett tagok</summary>
-
-`id` (PK), `verseny_id` (FK -> `versenyek.id`), `tag_id` (FK -> `tagok.id`), `jelentkezes_datuma`, `allapot`.
-
-- `UNIQUE (verseny_id, tag_id)`: ugyanaz a tag ugyanarra a versenyre csak egyszer jelentkezhet aktívan.
-- `allapot`: `jelentkezve`, `visszavonva` vagy `elfogadva`.
-
-</details>
-
-<details>
-<summary><strong>kozossegi_tevekenysegek</strong> – meghirdetett közösségi programok és tevékenységek</summary>
-
-`id` (PK), `letrehozo_id` (FK -> `tagok.id`), `cim`, `leiras`, `helyszin`, `esemeny_datum`, `max_letszam`, `statusz`.
-
-- `statusz`: `nyitott`, `lezart` vagy `torolve`.
-- Alkalmas például vízparti takarítás, haltelepítés, karbantartás vagy egyesületi nap meghirdetésére.
-
-</details>
-
-<details>
-<summary><strong>tevekenyseg_jelentkezesek</strong> – közösségi tevékenységre jelentkezett tagok</summary>
-
-`id` (PK), `tevekenyseg_id` (FK -> `kozossegi_tevekenysegek.id`), `tag_id` (FK -> `tagok.id`), `jelentkezes_datuma`, `allapot`.
-
-- `UNIQUE (tevekenyseg_id, tag_id)`: egy tag egy adott közösségi tevékenységre legfeljebb egyszer jelentkezhet.
-- `allapot`: `jelentkezve`, `visszavonva` vagy `reszt_vett`.
-
-</details>
+**[ER-diagram megnyitása](docs/images/egyed-kapcsolat.png)**
 
 ## REST API terv
 
@@ -157,86 +88,11 @@ Az ER-diagram a rendszer üzleti egyedeit és a közöttük lévő kapcsolatokat
 | `POST` | `/api/tevekenysegek` | Új közösségi tevékenység meghirdetése (vezetői jogosultsággal) |
 | `POST` | `/api/tevekenysegek/:id/jelentkezes` | Tag jelentkezése közösségi tevékenységre |
 
-Későbbi végpontcsoportok: `/api/auth`, `/api/tevekenysegek/:id/jelentkezok`, `/api/statisztikak`.
-
-<details>
-<summary><strong>Példa HTTP-kérés és tervezett válasz (tagdíjállapot ellenőrzése)</strong></summary>
-
-```http
-GET /api/tagdijak/sajat?ev=2026
-```
-
-```json
-{
-  "tag_id": 7,
-  "tagsagi_szam": "HE-2026-007",
-  "ev": 2026,
-  "osszeg": 35000,
-  "befizetve_e": true,
-  "befizetes_datuma": "2026-02-14"
-}
-```
-
-</details>
+*A felsorolt REST API tervek nem véglegesek.*
 
 ## React felület
 
-A tervezett oldalak: **bejelentkezés**, **tagi áttekintő (tagdíjállapot és események)**, **versenyek és jelentkezés**, **közösségi tevékenységek**, **tagkezelés (vezetői)**, **eseményhirdetés és jelentkezők (vezetői)**, valamint **statisztikák**. A felületek külön jelezzék a betöltés, mentés, sikertelen kérés és üres találat állapotát.
-
-## Projektstruktúra
-
-```text
-HorgaszEgyesuletPro/
-├── Backend/
-│   └── src/
-│       ├── config/
-│       ├── routes/
-│       ├── controllers/
-│       ├── services/
-│       ├── models/
-│       ├── middleware/
-│       └── app.js
-├── Frontend/
-│   └── src/
-├── database/
-│   ├── schema.sql
-│   └── seed.sql
-├── docs/
-│   └── images/
-│       ├── adatmodell.png
-│       └── egyed_kapcsolat.png
-├── compose.yaml
-└── README.md
-```
-
-*A fenti fa a későbbi teljes alkalmazás célstruktúrája. A most átadott dokumentációs csomag a README-t és a két képet tartalmazza.*
-
-## Fejlesztési ütemterv
-
-| Szakasz | Tanóra |
-|---|---:|
-| Követelmények és specifikáció | 3 |
-| Adatbázis-tervezés | 6 |
-| MySQL és SQL-lekérdezések | 6 |
-| Express előkészítése | 3 |
-| Tagok és tagdíjak REST API | 9 |
-| Versenyek, tevékenységek és jelentkezések | 9 |
-| Jogosultságok és hitelesítés | 6 |
-| React alapok | 6 |
-| React–API integráció | 9 |
-| Docker és tesztelés | 6 |
-| Dokumentáció és projektvédés | 6 |
-| **Összesen** | **75** |
-
-## Üzleti szabályok
-
-- Kötelező tagdíj összege és létszámkeret nem lehet negatív (`>= 0`, illetve `> 0` a létszámkeretnél).
-- Ugyanaz a tag ugyanarra a versenyre vagy közösségi tevékenységre nem jelentkezhet duplikáltan.
-- Betelt létszámú vagy lezárt/törölt eseményre a rendszer megakadályozza az új jelentkezést.
-- Csak egyesületi vezető (`vezeto`) hozhat létre verseny- vagy közösségi hirdetést, kezelhet tagokat és tekintheti meg a teljes jelentkezőlistát.
-- A tagdíjbefizetés rögzítése és a kapcsolódó státuszfrissítés **egy tranzakcióban** történik.
-- A backend minden bemeneti adatot ellenőriz, és paraméterezett SQL-lekérdezéseket használ.
-- A személyes tagi és pénzügyi adatokhoz csak jogosultsággal lehet hozzáférni, a lezárt nyilvántartások megőrzése pedig elsőbbséget élvez a fizikai törléssel szemben.
+A weboldal reszponzív, modern és letisztult lesz. A cél hogy egyaránt egyértelmű legyen az egyesület vezetők és a tagok számára is a felhasználói felület.
 
 ## Tesztelési terv
 
@@ -259,13 +115,7 @@ HorgaszEgyesuletPro/
 
 ## Projektcsapat és feladatmegosztás
 
-Háromfős tanulói csoport esetén az alábbi felelősségi körök alkalmazhatók. A tervezés és a tesztelés közös feladat; a szerepkörök a projekt során cserélhetők.
-
-| Szerepkör | Elsődleges feladat |
-|---|---|
-| Adatbázis-fejlesztő | ER-modell, SQL-scriptek, kulcsok, tesztadatok |
-| Backend-fejlesztő | Express API, üzleti logika, hitelesítés, API-tesztek |
-| Frontend-fejlesztő | React felület, űrlapok, API-integráció, felhasználói tesztek |
+**Fullstack szemléletben** osztjuk meg a feladatokat, vagyis mind a ketten részt veszünk a projekt teljes fejlesztésében. A feladatok modulonként vagy funkciónként (például tagkezelés, tagdíjak, versenyek, közösségi tevékenységek) oszlanak meg, a tervezés és a tesztelés pedig közös felelősség.
 
 ### Verziókezelési munkamenet
 
@@ -277,7 +127,7 @@ Háromfős tanulói csoport esetén az alábbi felelősségi körök alkalmazhat
 
 ## Telepítés és futtatás
 
-> [!IMPORTANT]
+> [!FONTOS]
 > **Ez a fejezet előkészítés.** A jelenlegi dokumentációs csomag még nem tartalmazza a futtatáshoz szükséges backend- és frontend-projektet, illetve a `compose.yaml` fájlt. Az alábbi eljárás csak a megvalósítás után lesz használható.
 
 ### Tervezett fejlesztői környezet
@@ -298,30 +148,6 @@ Háromfős tanulói csoport esetén az alábbi felelősségi körök alkalmazhat
 6. A REST API, a tagdíj- és jelentkezési folyamatok, valamint a böngészős felület ellenőrzése.
 
 A pontos parancsokat a tényleges projektfájlok elkészítése után dokumentáljuk, hogy a README ne tartalmazzon nem működő utasításokat.
-
-## Átadási feltételek
-
-Az 1.0-s verzió akkor tekinthető elkészültnek, ha:
-
-- [ ] Az adatbázis új környezetben létrehozható és tesztadatokkal feltölthető.
-- [ ] A REST API összes tervezett végpontja dokumentált és tesztelt.
-- [ ] A vezetők kezelik a tagokat, hirdetnek versenyeket és közösségi tevékenységeket, és látják a jelentkezőket.
-- [ ] A tagok jelentkezhetnek eseményekre és ellenőrizhetik a kötelező tagdíj befizetettségét.
-- [ ] Az adatbázis-tranzakciók és jogosultsági ellenőrzések védik az adatok épségét.
-- [ ] Az alkalmazás dokumentált módon elindítható.
-- [ ] Elkészült a tesztjegyzőkönyv és a projektbemutató.
-
-### Értékelés
-
-| Terület | Pont |
-|---|---:|
-| Adatbázis és SQL | 20 |
-| Node.js REST API | 25 |
-| React frontend | 20 |
-| Integráció | 15 |
-| Tesztelés és hibakezelés | 10 |
-| Dokumentáció és projektvédés | 10 |
-| **Összesen** | **100** |
 
 ---
 
