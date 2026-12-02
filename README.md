@@ -81,6 +81,7 @@ erDiagram
         int iranyitoszam FK
         string utca_hazszam
         string email UK
+        string telefonszam
         string jelszo_hash
         string szerepkor
         datetime regisztracio_datum
