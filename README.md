@@ -25,7 +25,6 @@
 
 A horgászegyesületek belső ügyviteli és tagportál webalkalmazásának **tervezett** megoldása. Támogatja az egyesületi tagok nyilvántartását, a horgászversenyek és közösségi tevékenységek (például parttakarítás, telepítés, közgyűlés) meghirdetését, a jelentkezések kezelését, valamint a kötelező tagdíjak befizetési státuszának átlátható nyomon követését.
 
-> [!FONTOS]
 > Ez a README jelenleg a projekt **tervét** dokumentálja. A backend, a frontend, az adatbázis-scriptek és a Docker-konfiguráció még nincs kész.
 
 ## Fő funkciók
@@ -127,7 +126,6 @@ A weboldal reszponzív, modern és letisztult lesz. A cél hogy egyaránt egyér
 
 ## Telepítés és futtatás
 
-> [!FONTOS]
 > **Ez a fejezet előkészítés.** A jelenlegi dokumentációs csomag még nem tartalmazza a futtatáshoz szükséges backend- és frontend-projektet, illetve a `compose.yaml` fájlt. Az alábbi eljárás csak a megvalósítás után lesz használható.
 
 ### Tervezett fejlesztői környezet
