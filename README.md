@@ -1,4 +1,4 @@
-# Horgászegyesület kezelő és segítő webprogram – Horgászegyesületi ügyviteli és közösségi REST API
+# Horgászegyesület kezelő és segítő webprogram
 
 > **Projektterv:** horgászegyesületek tagnyilvántartása, horgászversenyek és közösségi tevékenységek kezelése, valamint a kötelező tagdíjak befizetési állapotának követése MySQL, Node.js, Express és React segítségével.
 
