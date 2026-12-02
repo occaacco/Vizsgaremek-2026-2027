@@ -68,7 +68,109 @@ A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi 
 
 ## ER-diagram
 
-**[ER-diagram megnyitása](docs/images/egyed-kapcsolat.png)**
+## Adatmodell (ER diagram)
+
+```mermaid
+erDiagram
+    TAG {
+        int tag_id PK
+        string nev
+        int iranyitoszam
+        string utca_hazszam
+        string email UK
+        string jelszo_hash
+        boolean tag_e
+        datetime regisztracio_datum
+    }
+
+    TAG_SZAMLASZAM {
+        int szamlaszam_id PK
+        int tag_id FK
+        string szamlaszam
+        string megnevezes
+        boolean alapertelmezett_e
+    }
+
+    TAGDIJ {
+        int dij_id PK
+        int tag_id FK
+        int ev
+        decimal eloirt_osszeg
+        decimal befizetett_osszeg
+        boolean befizetve
+        boolean tulfizetes_visszakeres
+        datetime modositva_datum
+    }
+
+    TULFIZETES_VISSZATERITES {
+        int visszaterites_id PK
+        int dij_id FK
+        int tag_id FK
+        int szamlaszam_id FK
+        int ugyintezo_tag_id FK
+        decimal kert_osszeg
+        boolean visszafizetve
+        datetime kervenyezve_datum
+        datetime teljesitve_datum
+    }
+
+    VERSENY {
+        int verseny_id PK
+        int letrehozo_id FK
+        string cim
+        datetime idopont
+        string helyszin
+        int letszamkeret
+        string nevezesi_feltetel
+        string leiras
+        boolean lezarult
+    }
+
+    VERSENY_JELENTKEZES {
+        int jelentkezes_id PK
+        int verseny_id FK
+        int tag_id FK
+        datetime jelentkezes_datum
+        boolean jelentkezett
+    }
+
+    KOZOSSEGI_TEVEKENYSEG {
+        int tevekenyseg_id PK
+        int letrehozo_id FK
+        int tipus_id FK
+        string cim
+        datetime idopont
+        string helyszin
+        int letszamkeret
+        boolean jelentkezett
+    }
+
+    TEVEKENYSEG_TIPUSOK {
+        int tipus_id PK
+        string tipus
+    }
+
+    TEVEKENYSEG_JELENTKEZES {
+        int jelentkezes_id PK
+        int tevekenyseg_id FK
+        int tag_id FK
+        datetime jelentkezes_datum
+        string jelentkezett
+    }
+
+    TAG ||--o{ TAG_SZAMLASZAM : "birtokolja"
+    TAG ||--o{ TAGDIJ : "rendelkezik"
+    TAGDIJ ||--o{ TULFIZETES_VISSZATERITES : "keletkezteti"
+    TAG ||--o{ TULFIZETES_VISSZATERITES : "kervenyezi"
+    TAG_SZAMLASZAM ||--o{ TULFIZETES_VISSZATERITES : "celszamla"
+    TAG ||--o{ TULFIZETES_VISSZATERITES : "intezkedik_vezeto"
+    TAG ||--o{ VERSENY : "meghirdeti_vezeto"
+    TAG ||--o{ VERSENY_JELENTKEZES : "jelentkezik"
+    VERSENY ||--o{ VERSENY_JELENTKEZES : "tartalmazza"
+    TAG ||--o{ KOZOSSEGI_TEVEKENYSEG : "meghirdeti_vezeto"
+    TEVEKENYSEG_TIPUSOK ||--o{ KOZOSSEGI_TEVEKENYSEG : "besorolja"
+    TAG ||--o{ TEVEKENYSEG_JELENTKEZES : "jelentkezik"
+    KOZOSSEGI_TEVEKENYSEG ||--o{ TEVEKENYSEG_JELENTKEZES : "tartalmazza"
 
 ## REST API terv
 
