@@ -68,8 +68,6 @@ A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi 
 
 ## ER-diagram
 
-## Adatmodell (ER diagram)
-
 ```mermaid
 erDiagram
     TAG {
@@ -171,6 +169,7 @@ erDiagram
     TEVEKENYSEG_TIPUSOK ||--o{ KOZOSSEGI_TEVEKENYSEG : "besorolja"
     TAG ||--o{ TEVEKENYSEG_JELENTKEZES : "jelentkezik"
     KOZOSSEGI_TEVEKENYSEG ||--o{ TEVEKENYSEG_JELENTKEZES : "tartalmazza"
+```
 
 ## REST API terv
 
