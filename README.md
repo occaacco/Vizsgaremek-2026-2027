@@ -71,7 +71,7 @@ A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi 
 ```mermaid
 erDiagram
     TELEPULES_KULSO {
-        int iranyitoszam PK "Kulso hivatalos adatbazis"
+        int iranyitoszam PK
         string telepules_nev
     }
 
@@ -82,7 +82,7 @@ erDiagram
         string utca_hazszam
         string email UK
         string jelszo_hash
-        string szerepkor "vendeg | tag | vezeto"
+        string szerepkor
         datetime regisztracio_datum
     }
 
@@ -100,7 +100,41 @@ erDiagram
         int ev
         decimal eloirt_osszeg
         decimal befizetett_osszeg
-        boolean megjelent "Vezeto igazolja"
+        boolean tulfizetes_visszakeres
+        datetime modositva_datum
+    }
+
+    TULFIZETES_VISSZATERITES {
+        int visszaterites_id PK
+        int dij_id FK
+        int tag_id FK
+        int szamlaszam_id FK
+        int ugyintezo_tag_id FK
+        decimal kert_osszeg
+        boolean visszafizetve
+        datetime kervenyezve_datum
+        datetime teljesitve_datum
+    }
+
+    VERSENY {
+        int verseny_id PK
+        int letrehozo_id FK
+        string cim
+        datetime idopont
+        string helyszin
+        int letszamkeret
+        string nevezesi_feltetel
+        string leiras
+        boolean lezarult
+    }
+
+    VERSENY_JELENTKEZES {
+        int jelentkezes_id PK
+        int verseny_id FK
+        int tag_id FK
+        datetime jelentkezes_datum
+        boolean jelentkezett
+        boolean megjelent
         string szektor
         decimal fogott_ossz_suly_kg
         decimal legnagyobb_hal_kg
@@ -130,7 +164,7 @@ erDiagram
         int tag_id FK
         datetime jelentkezes_datum
         boolean jelentkezett
-        boolean megjelent "Vezeto igazolja"
+        boolean megjelent
     }
 
     KOZLEMENY {
@@ -138,7 +172,7 @@ erDiagram
         int szerzo_id FK
         string cim
         string tartalom
-        string kategoria "Hir | Kozgyules | Telepites | Versenykiiras"
+        string kategoria
         datetime publikalas_datum
         boolean csak_tagoknak
     }
@@ -161,16 +195,16 @@ erDiagram
     DIJAK ||--o{ TULFIZETES_VISSZATERITES : "keletkezteti"
     TAG ||--o{ TULFIZETES_VISSZATERITES : "kervenyezi"
     TAG_SZAMLASZAM ||--o{ TULFIZETES_VISSZATERITES : "celszamla"
-    TAG ||--o{ TULFIZETES_VISSZATERITES : "intezkedik (vezeto)"
-    TAG ||--o{ VERSENY : "meghirdeti (vezeto)"
+    TAG ||--o{ TULFIZETES_VISSZATERITES : "intezkedik_vezeto"
+    TAG ||--o{ VERSENY : "meghirdeti_vezeto"
     TAG ||--o{ VERSENY_JELENTKEZES : "jelentkezik"
     VERSENY ||--o{ VERSENY_JELENTKEZES : "tartalmazza"
-    TAG ||--o{ KOZOSSEGI_TEVEKENYSEG : "meghirdeti (vezeto)"
+    TAG ||--o{ KOZOSSEGI_TEVEKENYSEG : "meghirdeti_vezeto"
     TEVEKENYSEG_TIPUSOK ||--o{ KOZOSSEGI_TEVEKENYSEG : "besorolja"
     TAG ||--o{ TEVEKENYSEG_JELENTKEZES : "jelentkezik"
     KOZOSSEGI_TEVEKENYSEG ||--o{ TEVEKENYSEG_JELENTKEZES : "tartalmazza"
-    TAG ||--o{ KOZLEMENY : "publikalja (vezeto)"
-    TAG ||--o{ KOZOSSEGI_FOGAS : "megosztja (tag)"
+    TAG ||--o{ KOZLEMENY : "publikalja_vezeto"
+    TAG ||--o{ KOZOSSEGI_FOGAS : "megosztja_tag"
 ```
 
 ## REST API terv
