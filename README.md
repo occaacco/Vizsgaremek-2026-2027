@@ -70,14 +70,19 @@ A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi 
 
 ```mermaid
 erDiagram
+    TELEPULES_KULSO {
+        int iranyitoszam PK "Kulso hivatalos adatbazis"
+        string telepules_nev
+    }
+
     TAG {
         int tag_id PK
         string nev
-        int iranyitoszam
+        int iranyitoszam FK
         string utca_hazszam
         string email UK
         string jelszo_hash
-        boolean tag_e
+        string szerepkor "vendeg | tag | vezeto"
         datetime regisztracio_datum
     }
 
@@ -89,47 +94,22 @@ erDiagram
         boolean alapertelmezett_e
     }
 
-    TAGDIJ {
+    DIJAK {
         int dij_id PK
         int tag_id FK
         int ev
         decimal eloirt_osszeg
         decimal befizetett_osszeg
-        boolean befizetve
-        boolean tulfizetes_visszakeres
-        datetime modositva_datum
+        boolean megjelent "Vezeto igazolja"
+        string szektor
+        decimal fogott_ossz_suly_kg
+        decimal legnagyobb_hal_kg
+        int helyezes
     }
 
-    TULFIZETES_VISSZATERITES {
-        int visszaterites_id PK
-        int dij_id FK
-        int tag_id FK
-        int szamlaszam_id FK
-        int ugyintezo_tag_id FK
-        decimal kert_osszeg
-        boolean visszafizetve
-        datetime kervenyezve_datum
-        datetime teljesitve_datum
-    }
-
-    VERSENY {
-        int verseny_id PK
-        int letrehozo_id FK
-        string cim
-        datetime idopont
-        string helyszin
-        int letszamkeret
-        string nevezesi_feltetel
-        string leiras
-        boolean lezarult
-    }
-
-    VERSENY_JELENTKEZES {
-        int jelentkezes_id PK
-        int verseny_id FK
-        int tag_id FK
-        datetime jelentkezes_datum
-        boolean jelentkezett
+    TEVEKENYSEG_TIPUSOK {
+        int tipus_id PK
+        string tipus
     }
 
     KOZOSSEGI_TEVEKENYSEG {
@@ -140,12 +120,8 @@ erDiagram
         datetime idopont
         string helyszin
         int letszamkeret
-        boolean jelentkezett
-    }
-
-    TEVEKENYSEG_TIPUSOK {
-        int tipus_id PK
-        string tipus
+        string leiras
+        boolean lezarult
     }
 
     TEVEKENYSEG_JELENTKEZES {
@@ -153,22 +129,48 @@ erDiagram
         int tevekenyseg_id FK
         int tag_id FK
         datetime jelentkezes_datum
-        string jelentkezett
+        boolean jelentkezett
+        boolean megjelent "Vezeto igazolja"
     }
 
+    KOZLEMENY {
+        int kozlemeny_id PK
+        int szerzo_id FK
+        string cim
+        string tartalom
+        string kategoria "Hir | Kozgyules | Telepites | Versenykiiras"
+        datetime publikalas_datum
+        boolean csak_tagoknak
+    }
+
+    KOZOSSEGI_FOGAS {
+        int fogas_id PK
+        int tag_id FK
+        string halfaj
+        decimal suly_kg
+        int hossz_cm
+        string helyszin
+        string csali_modszer
+        string kep_url
+        datetime fogas_idopont
+    }
+
+    TELEPULES_KULSO ||--o{ TAG : "meghatarozza"
     TAG ||--o{ TAG_SZAMLASZAM : "birtokolja"
-    TAG ||--o{ TAGDIJ : "rendelkezik"
-    TAGDIJ ||--o{ TULFIZETES_VISSZATERITES : "keletkezteti"
+    TAG ||--o{ DIJAK : "rendelkezik"
+    DIJAK ||--o{ TULFIZETES_VISSZATERITES : "keletkezteti"
     TAG ||--o{ TULFIZETES_VISSZATERITES : "kervenyezi"
     TAG_SZAMLASZAM ||--o{ TULFIZETES_VISSZATERITES : "celszamla"
-    TAG ||--o{ TULFIZETES_VISSZATERITES : "intezkedik_vezeto"
-    TAG ||--o{ VERSENY : "meghirdeti_vezeto"
+    TAG ||--o{ TULFIZETES_VISSZATERITES : "intezkedik (vezeto)"
+    TAG ||--o{ VERSENY : "meghirdeti (vezeto)"
     TAG ||--o{ VERSENY_JELENTKEZES : "jelentkezik"
     VERSENY ||--o{ VERSENY_JELENTKEZES : "tartalmazza"
-    TAG ||--o{ KOZOSSEGI_TEVEKENYSEG : "meghirdeti_vezeto"
+    TAG ||--o{ KOZOSSEGI_TEVEKENYSEG : "meghirdeti (vezeto)"
     TEVEKENYSEG_TIPUSOK ||--o{ KOZOSSEGI_TEVEKENYSEG : "besorolja"
     TAG ||--o{ TEVEKENYSEG_JELENTKEZES : "jelentkezik"
     KOZOSSEGI_TEVEKENYSEG ||--o{ TEVEKENYSEG_JELENTKEZES : "tartalmazza"
+    TAG ||--o{ KOZLEMENY : "publikalja (vezeto)"
+    TAG ||--o{ KOZOSSEGI_FOGAS : "megosztja (tag)"
 ```
 
 ## REST API terv
