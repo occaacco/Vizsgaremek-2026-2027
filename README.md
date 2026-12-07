@@ -1,7 +1,7 @@
 # Horgászegyesület kezelő és segítő webprogram
 
 > **Projektterv:** horgászegyesületek tagnyilvántartása, horgászversenyek és közösségi tevékenységek kezelése, valamint a kötelező tagdíjak befizetési állapotának követése MySQL, Node.js, Express és React segítségével.
-
+> **Közreműködők:** Arany Csongor Zsombor, Benkő Sámuel
 ![MySQL](https://img.shields.io/badge/MySQL-adatbázis-4479A1?logo=mysql&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-backend-339933?logo=nodedotjs&logoColor=white) ![React](https://img.shields.io/badge/React-frontend-149ECA?logo=react&logoColor=white) ![Állapot](https://img.shields.io/badge/%C3%A1llapot-tervez%C3%A9s_alatt-orange)
 
 ## 📑 Tartalomjegyzék
