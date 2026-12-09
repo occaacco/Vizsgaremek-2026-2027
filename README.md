@@ -1,6 +1,6 @@
 # Horgászegyesület kezelő és segítő webprogram
 
-> **Projektterv:** horgászegyesületek tagnyilvántartása, horgászversenyek és közösségi tevékenységek kezelése, valamint a kötelező tagdíjak befizetési állapotának követése MySQL, Node.js, Express és React segítségével.
+> **Projektterv:** horgászegyesületek tagnyilvántartása, horgászversenyek és közösségi tevékenységek kezelése, egyéb szolgáltatások nyújtása, valamint a kötelező tagdíjak befizetési állapotának követése MySQL, Node.js, Express és React segítségével.
 > **Közreműködők:** Arany Csongor Zsombor, Benkő Sámuel
 ![MySQL](https://img.shields.io/badge/MySQL-adatbázis-4479A1?logo=mysql&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-backend-339933?logo=nodedotjs&logoColor=white) ![React](https://img.shields.io/badge/React-frontend-149ECA?logo=react&logoColor=white) ![Állapot](https://img.shields.io/badge/%C3%A1llapot-tervez%C3%A9s_alatt-orange)
 
@@ -23,9 +23,9 @@
 
 ## A projekt célja
 
-A horgászegyesületek belső ügyviteli és tagportál webalkalmazásának **tervezett** megoldása. Támogatja az egyesületi tagok nyilvántartását, a horgászversenyek és közösségi tevékenységek (például parttakarítás, telepítés, közgyűlés) meghirdetését, a jelentkezések kezelését, valamint a kötelező tagdíjak befizetési státuszának átlátható nyomon követését.
+A projekt elsődleges célja, hogy segítsen a horgászegyesületeknek nyílvántartani és kezelni a tagokat, a kiadásokat, a bevételeket és a versenyeket, ezáltal megkönnyítve az egyesületek munkáit. Ezek mellett cél az is, hogy a tagok számára is átlátható legyen a költségvetés és hogy milyen közösségi eseményeket rendez a horgászegyesület. Például, a tagok látnák, hogy mekkora összeget fizettek eddig be, mennyivel tartoznak, mire adtak ki pénzt eddig. De látnák az éppen aktív versenyeket, látnák, hogy azon még részt tudnak-e venni, ha igen jelentkezhetnek rá, ha véget ért láthatnák a nyerteseket is. A program tartalmazni fog szolgáltatásokat, melyek közül a vezetők kitudják választani hogy az egyesület melyekkel rendelkezzen. Ilyen lehet például a csónak hely bérlés, bódé bérlés, ha az egyesület rendelkezik saját területtel, akkor online belépési és elhagyási nyílvántartással is rendelkezhet az adott egyesület (ez főleg a kikötőknél lehet hasznos). Bár nem elsődleges célja ennek a projektnek, de a tagok közti kommunikációt, "dicsekvést" is lehetővé tehetné az oldal. Szeretnénk, ha a webprogram modern és letisztult lenne, például tervben van, hogy az irányító szám alapján egy külső adatbázisból kérje le a települések neveit. 
 
-> Ez a README jelenleg a projekt **tervét** dokumentálja. A backend, a frontend, az adatbázis-scriptek és a Docker-konfiguráció még nincs kész.
+> Ez a README jelenleg a projekt **tervét** dokumentálja.
 
 ## Fő funkciók
 
@@ -37,8 +37,6 @@ A horgászegyesületek belső ügyviteli és tagportál webalkalmazásának **te
 | Versenyjelentkezés | Tagok jelentkezése versenyekre, jelentkezés visszavonása, vezetők általi jelentkezőlista-megtekintés |
 | Közösségi tevékenységek | Közösségi programok meghirdetése, tagok jelentkezése és résztvevők listázása |
 | Jogosultságok | Egyesületi vezető / adminisztrátor és egyesületi tag szerepkörök elkülönítése |
-| Statisztika | Aktív tagok száma, tagdíj-teljesítési arány, eseményenkénti jelentkezésszám |
-
 ## Egyéb funkciók
 
 - Az új felhasználók tudnak regisztrálni egyesületi tagként vagy vezetőként.
