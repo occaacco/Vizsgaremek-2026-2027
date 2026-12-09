@@ -66,12 +66,10 @@ A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi 
 
 ```mermaid
 flowchart TD
-    %% Stílusdefiníciók (Chen-jelölés)
     classDef entity fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,font-weight:bold
     classDef rel fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100
     classDef attr fill:#f8f9fa,stroke:#6c757d,stroke-width:1px,color:#212529
 
-    %% Egyedek (téglalapok)
     E_TELEPULES["TELEPULES_KULSO"]
     E_TAG["TAG"]
     E_SZAMLASZAM["TAG_SZAMLASZAM"]
@@ -85,7 +83,6 @@ flowchart TD
     E_KOZLEMENY["KOZLEMENY"]
     E_FOGAS["KOZOSSEGI_FOGAS"]
 
-    %% Kapcsolatok (rombuszok) és számosságok
     E_TELEPULES ---|"1"| R_TEL_TAG{"meghatározza"} ---|"N"| E_TAG
     E_TAG ---|"1"| R_TAG_SZLA{"birtokolja"} ---|"N"| E_SZAMLASZAM
     E_TAG ---|"1"| R_TAG_DIJ{"rendelkezik"} ---|"N"| E_DIJAK
@@ -103,7 +100,6 @@ flowchart TD
     E_TAG ---|"1"| R_TAG_KOZL{"publikálja (vezető)"} ---|"N"| E_KOZLEMENY
     E_TAG ---|"1"| R_TAG_FOG{"megosztja (tag)"} ---|"N"| E_FOGAS
 
-    %% Tulajdonságok / Attribútumok (oválisok, aláhúzva az elsődleges kulcsok)
     E_TELEPULES --- A_TEL_IRSZ(["<u>iranyitoszam</u>"])
     E_TELEPULES --- A_TEL_NEV(["telepules_nev"])
 
@@ -184,7 +180,6 @@ flowchart TD
     E_FOGAS --- A_FOG_KEP(["kep_url"])
     E_FOGAS --- A_FOG_IDO(["fogas_idopont"])
 
-    %% Osztályok hozzárendelése
     class E_TELEPULES,E_TAG,E_SZAMLASZAM,E_DIJAK,E_VISSZATERITES,E_VERSENY,E_VER_JEL,E_TEV_TIPUS,E_KOZ_TEV,E_TEV_JEL,E_KOZLEMENY,E_FOGAS entity
     class R_TEL_TAG,R_TAG_SZLA,R_TAG_DIJ,R_DIJ_VT,R_TAG_VT,R_SZLA_VT,R_VEZ_VT,R_TAG_VER,R_TAG_VJ,R_VER_VJ,R_TAG_KT,R_TT_KT,R_TAG_TJ,R_KT_TJ,R_TAG_KOZL,R_TAG_FOG rel
     class A_TEL_IRSZ,A_TEL_NEV,A_TAG_ID,A_TAG_NEV,A_TAG_UTCA,A_TAG_EMAIL,A_TAG_TEL,A_TAG_JELSZO,A_TAG_SZEREP,A_TAG_REG,A_SZLA_ID,A_SZLA_SZAM,A_SZLA_MEGNEV,A_SZLA_ALAP,A_DIJ_ID,A_DIJ_EV,A_DIJ_ELOIRT,A_DIJ_BEFIZ,A_DIJ_VISSZA,A_DIJ_MOD,A_VT_ID,A_VT_KERT,A_VT_VISSZA,A_VT_KERV,A_VT_TELJ,A_VER_ID,A_VER_CIM,A_VER_IDO,A_VER_HELY,A_VER_LETSZAM,A_VER_FELTETEL,A_VER_LEIRAS,A_VER_LEZARULT,A_VJ_ID,A_VJ_DATUM,A_VJ_JEL,A_VJ_MEGJEL,A_VJ_SZEKTOR,A_VJ_OSSZ,A_VJ_LEGNAGYOBB,A_VJ_HELYEZES,A_TT_ID,A_TT_TIPUS,A_KT_ID,A_KT_CIM,A_KT_IDO,A_KT_HELY,A_KT_LETSZAM,A_KT_LEIRAS,A_KT_LEZARULT,A_TJ_ID,A_TJ_DATUM,A_TJ_JEL,A_TJ_MEGJEL,A_KOZL_ID,A_KOZL_CIM,A_KOZL_TART,A_KOZL_KAT,A_KOZL_PUB,A_KOZL_CSAKTAG,A_FOG_ID,A_FOG_HAL,A_FOG_SULY,A_FOG_HOSSZ,A_FOG_HELY,A_FOG_CSALI,A_FOG_KEP,A_FOG_IDO attr
