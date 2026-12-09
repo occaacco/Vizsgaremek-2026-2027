@@ -11,7 +11,7 @@
 3. [Egyéb funkciók](#egyéb-funkciók)
 4. [Rendszerarchitektúra](#rendszerarchitektúra)
 5. [Egyedkapcsolat-diagram](#egyedkapcsolat-diagram)
-6. [ER-diagram](#ER-diagram)
+6. [Adatbázismodell-diagram](#adatbázismodell-diagram)
 7. [REST API terv](#rest-api-terv)
 8. [React felület](#react-felület)
 9. [Tesztelési terv](#tesztelési-terv)
@@ -43,7 +43,7 @@ A horgászegyesületek belső ügyviteli és tagportál webalkalmazásának **te
 
 - Az új felhasználók tudnak regisztrálni egyesületi tagként vagy vezetőként.
 - Ha egy tag regisztrál, a vezetőnek meg kell erősítenie, hogy a tag csatlakozhat-e.
-- Ha a tagok befizetett összege negatív (vagyis többet fizetett mint amennyit kellett volna), akkor az oldal ezt jelzi a Tagnak.
+- Ha a tag egyenlege negatív (vagyis többet fizetett, mint az előírt összeg), akkor az oldal ezt jelzi a Tagnak.
 - A tag kérheti, hogy a túlfizetést visszakérje, ezt az egyesület vezetője látni fogja.
 - Ugyanaz a tag ugyanarra a versenyre vagy közösségi tevékenységre nem jelentkezhet duplikáltan.
 - Betelt létszámú vagy lezárt/törölt eseményre a rendszer megakadályozza az új jelentkezést. Az egyesület vezető törölheti az összes lezárt eseményt.
