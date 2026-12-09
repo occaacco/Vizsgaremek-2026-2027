@@ -64,7 +64,133 @@ A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi 
 
 ## Egyedkapcsolat-diagram
 
-**[Egyedkapcsolat-diagram megnyitása](docs/images/adatmodell.png)**
+## Egyedkapcsolat-diagram
+
+```mermaid
+flowchart TD
+    %% Stílusdefiníciók (Chen-jelölés)
+    classDef entity fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,font-weight:bold
+    classDef rel fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100
+    classDef attr fill:#f8f9fa,stroke:#6c757d,stroke-width:1px,color:#212529
+
+    %% Egyedek (téglalapok)
+    E_TELEPULES["TELEPULES_KULSO"]
+    E_TAG["TAG"]
+    E_SZAMLASZAM["TAG_SZAMLASZAM"]
+    E_DIJAK["DIJAK"]
+    E_VISSZATERITES["TULFIZETES_VISSZATERITES"]
+    E_VERSENY["VERSENY"]
+    E_VER_JEL["VERSENY_JELENTKEZES"]
+    E_TEV_TIPUS["TEVEKENYSEG_TIPUSOK"]
+    E_KOZ_TEV["KOZOSSEGI_TEVEKENYSEG"]
+    E_TEV_JEL["TEVEKENYSEG_JELENTKEZES"]
+    E_KOZLEMENY["KOZLEMENY"]
+    E_FOGAS["KOZOSSEGI_FOGAS"]
+
+    %% Kapcsolatok (rombuszok) és számosságok
+    E_TELEPULES ---|"1"| R_TEL_TAG{"meghatározza"} ---|"N"| E_TAG
+    E_TAG ---|"1"| R_TAG_SZLA{"birtokolja"} ---|"N"| E_SZAMLASZAM
+    E_TAG ---|"1"| R_TAG_DIJ{"rendelkezik"} ---|"N"| E_DIJAK
+    E_DIJAK ---|"1"| R_DIJ_VT{"keletkezteti"} ---|"N"| E_VISSZATERITES
+    E_TAG ---|"1"| R_TAG_VT{"kérvényezi"} ---|"N"| E_VISSZATERITES
+    E_SZAMLASZAM ---|"1"| R_SZLA_VT{"célszámla"} ---|"N"| E_VISSZATERITES
+    E_TAG ---|"1"| R_VEZ_VT{"intézkedik (vezető)"} ---|"N"| E_VISSZATERITES
+    E_TAG ---|"1"| R_TAG_VER{"meghirdeti (vezető)"} ---|"N"| E_VERSENY
+    E_TAG ---|"1"| R_TAG_VJ{"jelentkezik"} ---|"N"| E_VER_JEL
+    E_VERSENY ---|"1"| R_VER_VJ{"tartalmazza"} ---|"N"| E_VER_JEL
+    E_TAG ---|"1"| R_TAG_KT{"meghirdeti (vezető)"} ---|"N"| E_KOZ_TEV
+    E_TEV_TIPUS ---|"1"| R_TT_KT{"besorolja"} ---|"N"| E_KOZ_TEV
+    E_TAG ---|"1"| R_TAG_TJ{"jelentkezik"} ---|"N"| E_TEV_JEL
+    E_KOZ_TEV ---|"1"| R_KT_TJ{"tartalmazza"} ---|"N"| E_TEV_JEL
+    E_TAG ---|"1"| R_TAG_KOZL{"publikálja (vezető)"} ---|"N"| E_KOZLEMENY
+    E_TAG ---|"1"| R_TAG_FOG{"megosztja (tag)"} ---|"N"| E_FOGAS
+
+    %% Tulajdonságok / Attribútumok (oválisok, aláhúzva az elsődleges kulcsok)
+    E_TELEPULES --- A_TEL_IRSZ(["<u>iranyitoszam</u>"])
+    E_TELEPULES --- A_TEL_NEV(["telepules_nev"])
+
+    E_TAG --- A_TAG_ID(["<u>tag_id</u>"])
+    E_TAG --- A_TAG_NEV(["nev"])
+    E_TAG --- A_TAG_UTCA(["utca_hazszam"])
+    E_TAG --- A_TAG_EMAIL(["email"])
+    E_TAG --- A_TAG_TEL(["telefonszam"])
+    E_TAG --- A_TAG_JELSZO(["jelszo_hash"])
+    E_TAG --- A_TAG_SZEREP(["szerepkor"])
+    E_TAG --- A_TAG_REG(["regisztracio_datum"])
+
+    E_SZAMLASZAM --- A_SZLA_ID(["<u>szamlaszam_id</u>"])
+    E_SZAMLASZAM --- A_SZLA_SZAM(["szamlaszam"])
+    E_SZAMLASZAM --- A_SZLA_MEGNEV(["megnevezes"])
+    E_SZAMLASZAM --- A_SZLA_ALAP(["alapertelmezett_e"])
+
+    E_DIJAK --- A_DIJ_ID(["<u>dij_id</u>"])
+    E_DIJAK --- A_DIJ_EV(["ev"])
+    E_DIJAK --- A_DIJ_ELOIRT(["eloirt_osszeg"])
+    E_DIJAK --- A_DIJ_BEFIZ(["befizetett_osszeg"])
+    E_DIJAK --- A_DIJ_VISSZA(["tulfizetes_visszakeres"])
+    E_DIJAK --- A_DIJ_MOD(["modositva_datum"])
+
+    E_VISSZATERITES --- A_VT_ID(["<u>visszaterites_id</u>"])
+    E_VISSZATERITES --- A_VT_KERT(["kert_osszeg"])
+    E_VISSZATERITES --- A_VT_VISSZA(["visszafizetve"])
+    E_VISSZATERITES --- A_VT_KERV(["kervenyezve_datum"])
+    E_VISSZATERITES --- A_VT_TELJ(["teljesitve_datum"])
+
+    E_VERSENY --- A_VER_ID(["<u>verseny_id</u>"])
+    E_VERSENY --- A_VER_CIM(["cim"])
+    E_VERSENY --- A_VER_IDO(["idopont"])
+    E_VERSENY --- A_VER_HELY(["helyszin"])
+    E_VERSENY --- A_VER_LETSZAM(["letszamkeret"])
+    E_VERSENY --- A_VER_FELTETEL(["nevezesi_feltetel"])
+    E_VERSENY --- A_VER_LEIRAS(["leiras"])
+    E_VERSENY --- A_VER_LEZARULT(["lezarult"])
+
+    E_VER_JEL --- A_VJ_ID(["<u>jelentkezes_id</u>"])
+    E_VER_JEL --- A_VJ_DATUM(["jelentkezes_datum"])
+    E_VER_JEL --- A_VJ_JEL(["jelentkezett"])
+    E_VER_JEL --- A_VJ_MEGJEL(["megjelent"])
+    E_VER_JEL --- A_VJ_SZEKTOR(["szektor"])
+    E_VER_JEL --- A_VJ_OSSZ(["fogott_ossz_suly_kg"])
+    E_VER_JEL --- A_VJ_LEGNAGYOBB(["legnagyobb_hal_kg"])
+    E_VER_JEL --- A_VJ_HELYEZES(["helyezes"])
+
+    E_TEV_TIPUS --- A_TT_ID(["<u>tipus_id</u>"])
+    E_TEV_TIPUS --- A_TT_TIPUS(["tipus"])
+
+    E_KOZ_TEV --- A_KT_ID(["<u>tevekenyseg_id</u>"])
+    E_KOZ_TEV --- A_KT_CIM(["cim"])
+    E_KOZ_TEV --- A_KT_IDO(["idopont"])
+    E_KOZ_TEV --- A_KT_HELY(["helyszin"])
+    E_KOZ_TEV --- A_KT_LETSZAM(["letszamkeret"])
+    E_KOZ_TEV --- A_KT_LEIRAS(["leiras"])
+    E_KOZ_TEV --- A_KT_LEZARULT(["lezarult"])
+
+    E_TEV_JEL --- A_TJ_ID(["<u>jelentkezes_id</u>"])
+    E_TEV_JEL --- A_TJ_DATUM(["jelentkezes_datum"])
+    E_TEV_JEL --- A_TJ_JEL(["jelentkezett"])
+    E_TEV_JEL --- A_TJ_MEGJEL(["megjelent"])
+
+    E_KOZLEMENY --- A_KOZL_ID(["<u>kozlemeny_id</u>"])
+    E_KOZLEMENY --- A_KOZL_CIM(["cim"])
+    E_KOZLEMENY --- A_KOZL_TART(["tartalom"])
+    E_KOZLEMENY --- A_KOZL_KAT(["kategoria"])
+    E_KOZLEMENY --- A_KOZL_PUB(["publikalas_datum"])
+    E_KOZLEMENY --- A_KOZL_CSAKTAG(["csak_tagoknak"])
+
+    E_FOGAS --- A_FOG_ID(["<u>fogas_id</u>"])
+    E_FOGAS --- A_FOG_HAL(["halfaj"])
+    E_FOGAS --- A_FOG_SULY(["suly_kg"])
+    E_FOGAS --- A_FOG_HOSSZ(["hossz_cm"])
+    E_FOGAS --- A_FOG_HELY(["helyszin"])
+    E_FOGAS --- A_FOG_CSALI(["csali_modszer"])
+    E_FOGAS --- A_FOG_KEP(["kep_url"])
+    E_FOGAS --- A_FOG_IDO(["fogas_idopont"])
+
+    %% Osztályok hozzárendelése
+    class E_TELEPULES,E_TAG,E_SZAMLASZAM,E_DIJAK,E_VISSZATERITES,E_VERSENY,E_VER_JEL,E_TEV_TIPUS,E_KOZ_TEV,E_TEV_JEL,E_KOZLEMENY,E_FOGAS entity
+    class R_TEL_TAG,R_TAG_SZLA,R_TAG_DIJ,R_DIJ_VT,R_TAG_VT,R_SZLA_VT,R_VEZ_VT,R_TAG_VER,R_TAG_VJ,R_VER_VJ,R_TAG_KT,R_TT_KT,R_TAG_TJ,R_KT_TJ,R_TAG_KOZL,R_TAG_FOG rel
+    class A_TEL_IRSZ,A_TEL_NEV,A_TAG_ID,A_TAG_NEV,A_TAG_UTCA,A_TAG_EMAIL,A_TAG_TEL,A_TAG_JELSZO,A_TAG_SZEREP,A_TAG_REG,A_SZLA_ID,A_SZLA_SZAM,A_SZLA_MEGNEV,A_SZLA_ALAP,A_DIJ_ID,A_DIJ_EV,A_DIJ_ELOIRT,A_DIJ_BEFIZ,A_DIJ_VISSZA,A_DIJ_MOD,A_VT_ID,A_VT_KERT,A_VT_VISSZA,A_VT_KERV,A_VT_TELJ,A_VER_ID,A_VER_CIM,A_VER_IDO,A_VER_HELY,A_VER_LETSZAM,A_VER_FELTETEL,A_VER_LEIRAS,A_VER_LEZARULT,A_VJ_ID,A_VJ_DATUM,A_VJ_JEL,A_VJ_MEGJEL,A_VJ_SZEKTOR,A_VJ_OSSZ,A_VJ_LEGNAGYOBB,A_VJ_HELYEZES,A_TT_ID,A_TT_TIPUS,A_KT_ID,A_KT_CIM,A_KT_IDO,A_KT_HELY,A_KT_LETSZAM,A_KT_LEIRAS,A_KT_LEZARULT,A_TJ_ID,A_TJ_DATUM,A_TJ_JEL,A_TJ_MEGJEL,A_KOZL_ID,A_KOZL_CIM,A_KOZL_TART,A_KOZL_KAT,A_KOZL_PUB,A_KOZL_CSAKTAG,A_FOG_ID,A_FOG_HAL,A_FOG_SULY,A_FOG_HOSSZ,A_FOG_HELY,A_FOG_CSALI,A_FOG_KEP,A_FOG_IDO attr
+```
 
 ## ER-diagram
 
