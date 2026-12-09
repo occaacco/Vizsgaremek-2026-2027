@@ -64,8 +64,6 @@ A frontend nem csatlakozik közvetlenül az adatbázishoz. A backend ellenőrzi 
 
 ## Egyedkapcsolat-diagram
 
-## Egyedkapcsolat-diagram
-
 ```mermaid
 flowchart TD
     %% Stílusdefiníciók (Chen-jelölés)
